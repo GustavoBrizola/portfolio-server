@@ -1,5 +1,5 @@
 {
-  "name": "portfolio-server-side",
+  "name": "portfolio-server",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
