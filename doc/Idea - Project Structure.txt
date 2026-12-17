@@ -1,0 +1,12 @@
+app/                    --> Configs Application Characteristics
+
+core/                   --> The application folder
+    api/                -->
+
+plugins/                --> Isolated features from the core
+    'plugin'/
+        adapters/       --> for legacy intetactions
+        api/            -->
+        services/       -->
+        middlewares/    -->
+        'plugin.ts'
