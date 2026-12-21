@@ -1,10 +1,14 @@
 import { Hono } from "hono";
+import type { BlankSchema } from "hono/types";
 
-const HelloWorld = new Hono();
+const HelloWorld = new Hono<{}, BlankSchema, '/'>;
+const URL: string = 'hello-world';
 
-HelloWorld.get('/', (c) => { return c.text('Hello World!') });
-// HelloWorld.post     ('/', (c) => {return c.text('Hello World!')});
-// HelloWorld.put      ('/', (c) => {return c.text('Hello World!')});
-// HelloWorld.delete   ('/', (c) => { return c.text('Hello World!') });
+HelloWorld.get('/', (c) => c.text('Hello World!'));
+
+
+// DISCOVERY
+// An Hono instance can set route to itself
+HelloWorld.route(`/${URL}`, HelloWorld);
 
 export default HelloWorld;

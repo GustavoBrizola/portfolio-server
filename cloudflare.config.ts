@@ -1,5 +1,7 @@
-import { defineConfig } from 'cf/config'
+import { bindings, defineConfig } from 'cf/config'
 import * as entrypoint from './src/main.ts' with { type: 'cf-worker' }
+import { env } from 'hono/adapter'
+
 
 export default defineConfig({
   worker: {
@@ -9,8 +11,13 @@ export default defineConfig({
     env: {
       // Declare bindings here with `import { bindings, defineConfig } from 'cf/config'`.
       // No options are needed for local development:
-      // MY_KV: bindings.kv(),
-      // MY_DB: bindings.d1(),
+      PORTFOLIO_KEY_PAIR: bindings.kv({
+          // id: ''
+      }),
+      PORTFOLIO_DATABASE: bindings.d1({
+          name: 'portfolio-database',
+          // id:
+      }),
       // MY_BUCKET: bindings.r2(),
       // MY_VAR: bindings.text('my-variable'),
     }

@@ -1,13 +1,7 @@
 import { Hono } from 'hono'
-import HelloWorld from '../plugins/hello-world/HelloWorld'
+import appRoute from '@/core/routes/Route';
 
-const portfolioServer = new Hono();
+const App = new Hono<{}>()
+App.route('/', appRoute);
 
-portfolioServer.get('/', (c) => {
-  return c.text('Hello Hono!')
-})
-
-portfolioServer.route('/hello-world', HelloWorld);
-
-
-export default portfolioServer
+export default App
