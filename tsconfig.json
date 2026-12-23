@@ -1,9 +1,8 @@
 {
   "compilerOptions": {
     "target": "ESNext",
-    "module": "preserve",
+    "module": "Preserve",
     "moduleResolution": "Bundler",
-    "esModuleInterop": true,
     "strict": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
@@ -11,7 +10,6 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
     "types": [],
-    "allowJs": true,
     "lib": [
       "ESNext"
     ],
@@ -20,8 +18,9 @@
 
     "baseUrl": ".",
     "paths": {
-        "@/*": ["./src/*"]
+        "@/*" : ["./src/*"],
     }
+
   },
   "include": [
     "src",
