@@ -3,13 +3,20 @@ import { defineConfig } from 'vite'
 import path from 'path';
 
 export default defineConfig({
-  plugins: [cloudflare()],
-  build: {
-    minify: true
-  },
+    plugins: [cloudflare()],
+
+    // Development Environment port
+    server: {
+        port: 8787,
+        strictPort: true,
+        proxy: {},
+    },
+    build: {
+        minify: true
+    },
     resolve: {
         alias: {
-            '@': path.resolve(__dirname, './src'),
-      }
-  }
+            '@': path.resolve(import.meta.dirname, './src'),
+        }
+    }
 })

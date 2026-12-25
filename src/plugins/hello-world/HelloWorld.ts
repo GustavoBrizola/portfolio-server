@@ -4,7 +4,9 @@ import type { BlankSchema } from "hono/types";
 const HelloWorld = new Hono<{}, BlankSchema, '/'>;
 const URL: string = 'hello-world';
 
-HelloWorld.get('/', (c) => c.text('Hello World!'));
+HelloWorld.get('/', (c) => {
+    return c.json({ message: 'Hello World!' })
+})
 
 
 // DISCOVERY
